@@ -8,7 +8,7 @@ Strategy: Bollinger-band dip ladder on 1-minute CBBTC closes.
     3.0-sigma band, as the dip deepens. At most $600 (60% of equity) in play.
   * Exits (checked every bar, never gated by the entry filters):
       - take profit at +120 bps vs the average entry close,
-      - stop loss at -80 bps vs the average entry close,
+      - stop loss at -60 bps vs the average entry close,
       - time stop: flatten 360 bars after the first tranche.
   * Drawdown guard: if equity falls 5% from its peak, flatten and pause
     new entries for 120 bars, then reset the peak.
@@ -19,7 +19,8 @@ full-size round trip costs ~26-44 bps, so fast scalping bleeds. But deep dips
 (2.5 sigma below the 30-35 min mean) revert on average +31 bps over 60 bars,
 +39 over 90, +69 over 240, and deeper dips revert more — so the bot buys only
 rare, deep dips, scales in as they deepen, and holds up to 6 hours for the
-reversion. Dev-window grade-local: +$14.27 net PnL, 23 trades, 0.82% max DD.
+reversion. Dev-window grade-local (revised, SL 60 bps): +$15.13 net PnL,
+23 trades, 0.74% max DD.
 
 Deterministic: no randomness, no wall clock, no reads outside /bot. The only
 state is the close history and a few counters, all derived from the batches.
@@ -43,7 +44,9 @@ TRANCHE = 200_000_000     # $200 per tranche, in quote units (1e6 per USDC)
 RSI_BARS = 14
 RSI_MAX = 35              # entries only when RSI(14) is at most this
 TAKE_PROFIT_BPS = 120     # exit when close is this far above average entry
-STOP_LOSS_BPS = 80        # exit when close is this far below average entry
+STOP_LOSS_BPS = 60        # exit when close is this far below average entry
+                          # (sweep: SL 60 -> +$15.13 vs SL 80 -> +$14.27 on dev;
+                          #  SL 100 -> +$14.28, SL 120 -> +$12.89 — robust region)
 MAX_HOLD_BARS = 360       # flatten this many bars after the first tranche
 COOLDOWN_BARS = 10        # wait after an exit before a new first entry
 DD_STOP_BPS = 500         # 5% equity drawdown from peak: flatten + pause
