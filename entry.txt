@@ -1,0 +1,1 @@
+BTC mean-reversion bot: buys only rare deep dips (2.4σ below the 35-min mean), scales in at 2.7σ and 3.0σ, and holds up to 6 hours for the reversion.
