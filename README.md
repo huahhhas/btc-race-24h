@@ -19,7 +19,7 @@ breakout/momentum bot.
 - **Scale in:** a second $200 tranche at the 2.7σ band, a third at the 3.0σ
   band, as the dip deepens. At most $600 (60% of equity) is ever in play.
 - **Exits (checked every bar, never gated by the entry filters):**
-  take profit at +120 bps vs the average entry close, stop loss at −80 bps,
+  take profit at +120 bps vs the average entry close, stop loss at −60 bps,
   or a time stop that flattens 360 bars after the first tranche.
 - **Drawdown guard:** a 5% equity drawdown from the peak flattens the
   position and pauses new entries for 120 bars.
@@ -37,10 +37,14 @@ dips, and gives each trade up to 6 hours to revert.
 
 ## Results (dev window, `grade-local`)
 
-- Net PnL: **+$14.27 USDC** (gate: > 0)
+- Net PnL: **+$15.13 USDC** (gate: > 0)
 - Trades: **23**
-- Max drawdown: **0.82%**
+- Max drawdown: **0.74%**
 - Fees: $2.73
+- Revision (2026-11-30): stop loss tightened 80 → 60 bps after a parameter
+  sweep (SL 60 → +$15.13 vs SL 80 → +$14.27, SL 100 → +$14.28,
+  SL 120 → +$12.89 on the dev window); the original SL 80 build graded
+  +$14.27, 23 trades, 0.82% max DD.
 - Robustness: the parameter neighbourhood is positive across the board —
   N=25–60, TP=100–140 bps, SL=60–120 bps, hold=240–420 bars, tranche
   $150–$250, tiers ±0.1σ all clear the gate on the dev window.
